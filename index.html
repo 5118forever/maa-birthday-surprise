@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Maa ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <audio id="bgMusic" src="audio/birthday.mp3" loop></audio>
+
+    <div class="floating-petals" id="petals"></div>
+
+    <nav class="navbar">
+        <div class="logo">♡ For My Maa</div>
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+            ♫ Play Music
+        </button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="hero-subtitle">
+                TO THE WOMAN WHO MADE MY WORLD BEAUTIFUL....
+            </p>
+            <p class="small-heading">
+                A LITTLE SOMETHING FOR MY FAVOURITE PERSON IN THE WHOLE WORLD
+            </p>
+            <h1>
+                Happy Birthday,<br>
+                <span>My Maa</span> ♡
+            </h1>
+            <p class="hero-message">
+                To my first home, my first friend, my biggest blessing,
+                and the person whose love makes everything feel right in the world.
+                This day is all about you, and I hope it brings you as much joy 
+                as you bring to everyone around you.
+            </p>
+            <p class="hero-description">
+                Every little thing I am, every beautiful memory I carry, 
+                every smile I share, and every dream I dare to dream 
+                begins with you. You are my heart, my soul, and my everything
+                and I hope today reminds you of how deeply you are loved and cherished.
+            </p>
+            <button class="surprise-btn" onclick="startSurprise()">
+                Open Your Surprise 💌
+            </button>
+            <p class="date-text">16 December · Your special day</p>
+        </div>
+
+        <div class="hero-decoration">
+            <div class="heart">♡</div>
+            <div class="flower">🌷</div>
+            <div class="flower flower-two">🌸</div>
+        </div>
+    </section>
+
+    <!-- WELCOME -->
+    <section class="welcome section" id="welcome">
+        <p class="section-label">MADE WITH LOVE</p>
+        <h2>A world that revolves around <span>you.</span></h2>
+        <p class="section-description">
+            I may not always say everything I feel,
+            but today I wanted to make something
+            that says it all.
+        </p>
+    </section>
+
+
+<!-- PHOTO GALLERY -->
+<section class="gallery section" id="memories">
+
+    <p class="section-label">A COLLECTION OF MY FAVOURITE MOMENTS</p>
+
+    <h2>
+        A Thousand Memories,<br>
+        <span>One Beautiful You</span> 📸
+    </h2>
+
+    <p class="section-description">
+        If I could collect every happy moment of my life,
+        somehow, you would be in every single one of them.
+        Here are a few memories I wish I could relive forever.
+    </p>
+
+    <div class="gallery-carousel">
+
+        <!-- PREVIOUS BUTTON -->
+        <button class="gallery-arrow prev-arrow"
+                type="button"
+                onclick="moveGallery(-1)"
+                aria-label="Previous photos">
+            &#10094;
+        </button>
+
+        <!-- PHOTO SLIDER -->
+        <div class="photo-grid" id="photoGrid">
+
+            <div class="photo-card" onclick="openPhoto('images/maa1.jpg')">
+                <img src="images/maa1.jpg" alt="My beautiful Maa">
+                <p>My forever favourite person ♡</p>
+            </div>
+
+            <div class="photo-card" onclick="openPhoto('images/maa2.jpg')">
+                <img src="images/maa2.jpg" alt="A beautiful memory of Maa">
+                <p>Beauty that never needs a filter 🌷</p>
+            </div>
+
+            <div class="photo-card" onclick="openPhoto('images/us1.jpg')">
+                <img src="images/us1.jpg" alt="A memory together">
+                <p>My favourite place is beside you ♡</p>
+            </div>
+
+            <div class="photo-card" onclick="openPhoto('images/maa3.jpg')">
+                <img src="images/maa3.jpg" alt="Another beautiful picture of Maa">
+                <p>Elegance in every little thing 🌸</p>
+            </div>
+
+            <div class="photo-card" onclick="openPhoto('images/maa4.jpg')">
+                <img src="images/maa4.jpg" alt="Maa smiling">
+                <p>That smile is my favourite ♡</p>
+            </div>
+
+            <div class="photo-card" onclick="openPhoto('images/us2.jpg')">
+                <img src="images/us2.jpg" alt="A memory together">
+                <p>My forever kind of happiness 💗</p>
+            </div>
+
+            <div class="photo-card" onclick="openPhoto('images/family1.jpg')">
+                <img src="images/family1.jpg" alt="A family memory">
+                <p>My world, all in one frame</p>
+            </div>
+
+            <div class="photo-card" onclick="openPhoto('images/memory1.jpg')">
+                <img src="images/memory1.jpg" alt="A special memory">
+                <p>A moment I wish could last forever 🌷</p>
+            </div>
+
+        </div>
+
+        <!-- NEXT BUTTON -->
+        <button class="gallery-arrow next-arrow"
+                type="button"
+                onclick="moveGallery(1)"
+                aria-label="Next photos">
+            &#10095;
+        </button>
+
+    </div>
+
+    <!-- SLIDER DOTS -->
+    <div class="gallery-dots" id="galleryDots"></div>
+
+    <p class="section-description">
+        And if I had a thousand more lifetimes,
+        I would still choose you as my Maa. ❤️
+    </p>
+
+</section>
+
+
+
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closePhoto()">
+        <button class="close-btn" aria-label="Close photo">&times;</button>
+        <img id="lightboxImage" src="" alt="Memory enlarged">
+    </div>
+
+    
+<!-- PERSONAL LETTERS -->
+<section class="letters section" id="letters">
+
+    <p class="section-label">A FEW WORDS FROM MY HEART</p>
+
+    <h2>
+        Little Letters,<br>
+        <span>Big Love</span> 💌
+    </h2>
+
+    <p class="section-description">
+        Some feelings are too precious to be expressed
+        in everyday conversations. So I wrote them down,
+        just for you, Maa.
+    </p>
+
+    <div class="letter-grid">
+
+        <!-- LETTER 1 -->
+        <button class="letter-card" onclick="openLetter('letter1')">
+
+            <div class="envelope">
+                <span class="envelope-icon">💌</span>
+            </div>
+
+            <p class="letter-number">01 · A LETTER FROM MY HEART</p>
+
+            <h3>To My First Home</h3>
+
+            <p>
+                For the person whose love has always felt like home.
+            </p>
+
+            <span class="letter-open">Open my letter ♡</span>
+
+        </button>
+
+        <!-- LETTER 2 -->
+        <button class="letter-card" onclick="openLetter('letter2')">
+
+            <div class="envelope">
+                <span class="envelope-icon">💗</span>
+            </div>
+
+            <p class="letter-number">02 · THINGS I DON'T SAY ENOUGH</p>
+
+            <h3>Why You're So Special</h3>
+
+            <p>
+                All the little things I wish I told you more often.
+            </p>
+
+            <span class="letter-open">Open my letter ♡</span>
+
+        </button>
+
+        <!-- LETTER 3 -->
+        <button class="letter-card" onclick="openLetter('letter3')">
+
+            <div class="envelope">
+                <span class="envelope-icon">🌷</span>
+            </div>
+
+            <p class="letter-number">03 · MY FOREVER WISH</p>
+
+            <h3>If I Could Choose Again</h3>
+
+            <p>
+                One wish, one prayer, and a lifetime of love for you.
+            </p>
+
+            <span class="letter-open">Open my letter ♡</span>
+
+        </button>
+
+    </div>
+
+    <p class="section-description">
+        Written with all my love, for the woman who means
+        the entire world to me. ❤️
+    </p>
+
+</section>
+
+
+    
+<!-- LETTER MODAL -->
+<div class="modal" id="letterModal">
+
+    <div class="modal-content letter-modal-content">
+
+        <button class="close-btn"
+                onclick="closeLetter()"
+                aria-label="Close letter">
+            &times;
+        </button>
+
+        <div class="letter-scene">
+
+            <!-- ANIMATED ENVELOPE -->
+            <div class="letter-envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-seal">♥</div>
+            </div>
+
+            <!-- LETTER PAPER -->
+            <div class="letter-paper">
+
+                <p class="letter-top">A LITTLE NOTE FOR YOU ♡</p>
+
+                <h2 id="letterTitle"></h2>
+
+                <div class="letter-divider">❀</div>
+
+                <p id="letterText"></p>
+
+                <p class="signature">
+                    With all my love, always ♡
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- BIRTHDAY CAKE -->
+    <section class="cake-section section" id="cake">
+        <p class="section-label">MAKE A WISH</p>
+        <h2>It's time to <span>Celebrate!</span> 🎂</h2>
+        <p class="section-description">
+            Make a wish, Maa. You deserve every beautiful thing in this world.
+        </p>
+
+        <div class="cake-container">
+            <div class="candles" id="candles">
+                <span class="candle"><span class="flame"></span></span>
+                <span class="candle"><span class="flame"></span></span>
+                <span class="candle"><span class="flame"></span></span>
+            </div>
+            <div class="cake-top"></div>
+            <div class="cake-middle"></div>
+            <div class="cake-bottom"></div>
+            <div class="cake-plate"></div>
+        </div>
+
+        <button class="main-btn" id="wishBtn" onclick="blowCandles()">
+            Blow the candles ✨
+        </button>
+        <p id="wishMessage" class="wish-message"></p>
+    </section>
+
+    <!-- FAMILY MESSAGES -->
+<section class="family-section section" id="family">
+
+    <p class="section-label">LOVE FROM EVERYONE</p>
+
+    <h2>
+        You're Loved More Than<br>
+        <span>You Know</span> 💕
+    </h2>
+
+    <p class="section-description">
+        Today isn't just about celebrating your birthday.
+        It's about celebrating the beautiful person you are
+        and all the lives you make happier.
+    </p>
+
+    <div class="family-grid">
+
+        <div class="family-card">
+            <div class="family-icon">🌸</div>
+            <p>
+                "Wishing you endless happiness, good health
+                and countless reasons to smile.
+                May every day bring you something beautiful.
+                Happy Birthday!"
+            </p>
+            <h3>With love, Diya ♡</h3>
+        </div>
+
+        <div class="family-card">
+            <div class="family-icon">💗</div>
+            <p>
+                "Your love, kindness and warmth make
+                our family special. May you always be
+                surrounded by the same happiness you
+                bring into everyone's lives."
+            </p>
+            <h3>With love, Pinaki ♡</h3>
+        </div>
+
+        <div class="family-card">
+            <div class="family-icon">🌷</div>
+            <p>
+                "You deserve all the beautiful things
+                life has to offer. Keep smiling, keep
+                shining and never forget how much
+                you mean to all of us."
+            </p>
+            <h3>With love, Family ♡</h3>
+        </div>
+
+    </div>
+
+    <p class="section-description">
+        So much love, all gathered here, just for you. ❤️
+    </p>
+
+</section>
+
+
+<!-- PERSONAL VOICE MESSAGE -->
+<section class="voice-section section" id="voice">
+    <p class="section-label">A LITTLE MESSAGE FROM ME</p>
+
+    <h2>Just Listen to<br><span>My Heart, Maa...</span> 💗</h2>
+
+    <p class="section-description">
+        Some feelings are easier to say than to write.
+        So, Maa, this little message is just for you.
+    </p>
+
+    <div class="voice-card">
+        <div class="voice-icon">🎙️</div>
+
+        <h3>A Little Message From Your Daughter</h3>
+
+        <p>
+            I recorded this with all my love, just for you.
+            Listen whenever you want to hear my voice. ❤️
+        </p>
+
+        <audio controls preload="metadata">
+            <source src="audio/maa-message.mp3" type="audio/mpeg">
+            Your browser does not support audio playback.
+        </audio>
+
+        <div class="voice-footer">Made with love, always ♡</div>
+    </div>
+</section>
+
+
+    <!-- HIDDEN SURPRISE -->
+<section class="hidden-section section" id="surprise">
+
+    <p class="section-label">ONE LAST LITTLE SECRET</p>
+
+    <h2>
+        A Surprise From<br>
+        <span>My Heart...</span> 🎀
+    </h2>
+
+    <p class="section-description">
+        I saved one last little something for you, Maa.
+        A message that I hope you'll carry in your heart forever.
+    </p>
+
+    <div class="secret-wrapper">
+
+        <div class="secret-decoration">💌</div>
+
+        <button class="secret-btn" onclick="revealSecret()">
+            Open Your Little Surprise 🎁
+        </button>
+
+        <div id="secretMessage" class="secret-message">
+            <p>My dearest Maa, ❤️</p>
+
+            No matter how old I grow, I'll always be your little girl.
+
+            Thank you for being my home, my strength, my biggest blessing
+            and my safest place in this world.
+
+            I hope you always know how deeply you are loved,
+            how much you mean to me, and how grateful I am
+            that I get to be your daughter.
+
+            If I could make one wish, it would be to see you happy
+            every single day.
+
+            <p>Happy Birthday, Maa! ❤️</p>
+            <p>💕 Forever your little girl 💕</p>
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- FOOTER -->
+<footer class="birthday-footer">
+
+    <div class="footer-decoration">🌷　♡　🌸</div>
+
+    <div class="footer-heart">♡</div>
+
+    <h2>
+        Forever grateful<br>
+        <span>for you, Maa.</span>
+    </h2>
+
+    <p class="footer-message">
+        If this little website could hold even a fraction
+        of the love I have for you, it would still never be enough.
+    </p>
+
+    <div class="footer-divider">────── ❀ ──────</div>
+
+    <p>Made with endless love, just for you. ❤️</p>
+
+    <p class="footer-date">
+        16 December · Your day, your happiness 🌷
+    </p>
+
+    <p class="copyright">
+        A little website, a lifetime of love.
+    </p>
+
+    <div class="footer-bottom-heart">With love, Anushka ♡</div>
+
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
